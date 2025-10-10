@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money Market Financial Services Pvt. Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.06);
+      --text: #eaf0ff;
+      --muted: #a8b0c6;
+      --brand: #7cf7d4; /* mint */
+      --brand-2: #7da3ff; /* sky */
+      --accent: #ffb86b; /* peach */
+      --ring: rgba(124, 247, 212, 0.5);
+      --danger: #ff6b6b;
+      --success: #7cf7d4;
+      --warning: #ffd86b;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 20px;
+    }
+
+    /* Global */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 1200px at 10% -10%, rgba(125,163,255,0.25), transparent 60%),
+                  radial-gradient(1000px 900px at 120% 10%, rgba(124,247,212,0.18), transparent 60%),
+                  linear-gradient(180deg, #0b1020 0%, #0a0d1a 100%);
+      overflow-x: hidden;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .container{
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: linear-gradient(180deg, rgba(18,24,48,0.85), rgba(18,24,48,0.55));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav{
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: conic-gradient(from 210deg, var(--brand), var(--brand-2) 45%, #fff 46%, var(--brand) 75%, var(--brand-2));
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.35), var(--shadow);
+    }
+    .brand h1{
+      font-size: 1.05rem; line-height:1.1; margin:0; font-weight:800;
+      letter-spacing: 0.1px;
+    }
+    .tagline{ color: var(--muted); font-size: .8rem; }
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      appearance: none; border: 0; cursor: pointer;
+      padding: 10px 14px; border-radius: 14px; font-weight: 700;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #051020; box-shadow: var(--shadow);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.ghost{
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Hero */
+    .hero{ padding: 32px 0 10px; }
+    .hero-card{
+      position: relative;
+      padding: 18px; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-card::after{
+      content:""; position:absolute; inset:-30% -30% auto auto; width:55%; height:200%;
+      background: radial-gradient(closest-side, rgba(124,247,212,0.18), transparent 60%);
+      transform: rotate(20deg);
+      pointer-events:none;
+    }
+    .hero h2{ margin: 6px 0 8px; font-size: 1.25rem; letter-spacing:.3px; }
+    .hero p{ margin: 0; color: var(--muted); font-size: .95rem; }
+
+    /* Product Grid */
+    .section{ padding: 12px 0 34px; }
+    .section h3{ margin: 12px 0 12px; font-size: 1rem; color: var(--muted); font-weight: 700; }
+
+    .grid{
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media(min-width: 520px){ .grid{ grid-template-columns: repeat(3, 1fr); } }
+    @media(min-width: 840px){ .grid{ grid-template-columns: repeat(4, 1fr); } }
+
+    .tile{
+      position: relative;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px; min-height: 110px;
+      display:flex; flex-direction: column; gap: 8px; justify-content: space-between;
+      backdrop-filter: blur(6px);
+      transition: transform .15s ease, border-color .15s ease, background .2s ease;
+      cursor: pointer;
+    }
+    .tile:hover{ transform: translateY(-2px); border-color: rgba(124,247,212,0.6); }
+    .tile .top{ display:flex; align-items:center; gap: 10px; }
+    .icon{
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(145deg, rgba(124,247,212,0.4), rgba(125,163,255,0.4));
+      display:grid; place-items:center; font-size: 20px;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.35);
+    }
+    .title{ font-weight: 700; letter-spacing:.2px; }
+    .caption{ color: var(--muted); font-size: .8rem; }
+
+    .tile .actions{ display:flex; gap: 8px; }
+    .chip{
+      padding: 6px 10px; font-size:.75rem; font-weight:700;
+      border-radius: 12px; border:1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+    }
+    .emi-btn{
+      position: absolute; right: 10px; top: 10px; font-size:.72rem; font-weight:800;
+      border-radius: 999px; padding: 6px 10px; border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(135deg, rgba(124,247,212,0.22), rgba(125,163,255,0.22));
+      cursor: pointer; transition: transform .12s ease; backdrop-filter: blur(6px);
+    }
+    .emi-btn:hover{ transform: translateY(-1px) scale(1.02); }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 42px; margin-top: 26px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    }
+    .social{ display:flex; gap: 12px; align-items:center; }
+    .social a{
+      width:38px; height:38px; display:grid; place-items:center; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--glass);
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .social a:hover{ transform: translateY(-1px); border-color: var(--ring); }
+    .copy{ color: var(--muted); font-size:.88rem; }
+
+    /* Modals */
+    .modal-backdrop{
+      position: fixed; inset:0; display:none; place-items:center; z-index: 100;
+      background: rgba(4,8,16,0.55);
+      backdrop-filter: blur(6px);
+      padding: 16px;
+    }
+    .modal{
+      width: min(520px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px; box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .modal header{ position: relative; inset: unset; background: transparent; border:0; }
+    .modal h4{ margin: 2px 0 10px; font-size: 1.1rem; }
+    .modal p{ margin: 0 0 10px; color: var(--muted); }
+    .close{
+      position:absolute; right: 14px; top: 14px; background: transparent; border:0; color: var(--text);
+      font-size: 22px; cursor:pointer; opacity:.8;
+    }
+
+    /* Forms */
+    form{ display:grid; gap: 10px; }
+    .row{ display:grid; gap:10px; grid-template-columns: 1fr 1fr; }
+    @media(max-width: 540px){ .row{ grid-template-columns: 1fr; } }
+    label{ font-weight: 700; font-size:.85rem; color: var(--muted); }
+    input, select, textarea{
+      width: 100%; padding: 12px 12px; border-radius: 12px; color: var(--text);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      outline: none; transition: border-color .12s ease, box-shadow .12s ease;
+    }
+    input:focus, select:focus, textarea:focus{ border-color: var(--ring); box-shadow: 0 0 0 4px rgba(124,247,212,0.12); }
+    .help{ font-size:.78rem; color: var(--muted); }
+    .success{ color: var(--success); font-weight:700; }
+    .error{ color: var(--danger); font-weight:700; }
+
+    .muted-link{ font-size:.85rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
+    /* Tiny util */
+    .hide { display: none !important; }
+    .center { text-align:center; }
+  
+
+    /* Sidebar styles - injected without changing theme */
+    #hamburger { background: transparent; border: 0; color: var(--text); font-size: 20px; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+    #hamburger:focus{ outline: none; box-shadow: 0 0 0 4px rgba(124,247,212,0.08); }
+
+    /* Glassy slide-in sidebar */
+    #sidebar { position: fixed; left: 0; top: 0; height: 100%; width: 0; z-index: 120; overflow: hidden; transition: width 340ms cubic-bezier(.2,.9,.2,1); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(10px) saturate(120%); border-right: 1px solid rgba(255,255,255,0.04); box-shadow: 8px 0 30px rgba(0,0,0,0.55); border-radius: 0 20px 20px 0; }
+    #sidebar.open { width: 280px; }
+    #sidebar .s-header{ padding: 14px 16px; display:flex; align-items:center; gap:12px; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    #sidebar .s-title{ font-weight:800; font-size:1rem; color:var(--text); }
+    #sidebar .s-list{ list-style:none; margin: 12px 0 80px 0; padding: 8px; }
+    #sidebar .s-list li{ margin: 6px 6px; }
+    #sidebar .s-list a, #sidebar .s-gg{ display:flex; align-items:center; padding:10px 12px; border-radius:10px; color:var(--text); text-decoration:none; font-weight:700; }
+    #sidebar .s-list a:hover{ background: rgba(124,247,212,0.04); }
+    #sidebar .s-gg{ background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); color: #051020; border: none; padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+    #sidebar .s-gg:hover{ transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    #sidebar .s-social{ position: absolute; bottom: 18px; left: 18px; display:flex; gap:10px; }
+    #sidebar .s-social a{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background: var(--glass); border:1px solid rgba(255,255,255,0.06); transition: transform .12s ease, box-shadow .12s ease; color:var(--text); }
+    #sidebar .s-social a:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(124,247,212,0.08); border-color: var(--ring); }
+
+  </style>
+</head>
+<body>
+  <!-- ===================== NAVBAR ===================== -->
+  <header aria-label="Top Navigation">
+    <div class="container nav">
+        <button id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleSidebar()">☰</button>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Money Market Financial Services Pvt. Ltd.</h1>
+          <div class="tagline">one stop for all your Financial needs</div>
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn ghost" id="contactBtn" aria-controls="leadModal" aria-expanded="false">Contact</button>
+        <a class="btn" href="#products">Explore Products</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar (glassmorphic, collapsible) -->
+  <aside id="sidebar" aria-hidden="true">
+    <div class="s-header">
+      <div class="s-title">Money Market</div>
+      <button class="close-s" aria-label="Close menu" onclick="toggleSidebar()">×</button>
+    </div>
+    <ul class="s-list">
+      <li>
+        <button class="s-gg" id="googleLogin" onclick="handleGoogleSignIn()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px; flex-shrink: 0;">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Login with Google
+        </button>
+      </li>
+      <li><a href="#products" role="menuitem">Products</a></li>
+      <li><a href="#" role="menuitem">Privacy Policy</a></li>
+      <li><a href="#" role="menuitem">Expert Advice</a></li>
+      <li><a href="#" role="menuitem" id="logoutBtn" style="display:none;" onclick="handleLogout()">Logout</a></li>
+      <li id="userInfo" style="display:none; padding: 10px 12px; color: var(--text); font-size: 0.85rem;"></li>
+    </ul>
+
+    <div class="s-social" aria-label="Social links">
+      <!-- WhatsApp -->
+      <a href="#" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339-3.9 228.4-32 142.5 23.2c-84 54.3-118.8 160-82.4 257.4l-26.1 92.8c-2.7 9.7 6.4 18.8 16.1 16.1l92.8-26.1c96.6 36.4 202.5 1.6 256.8-82.4 55.2-85.9 27.1-196.5-18.8-237.9zM238 400c-36.3 0-71.9-10.7-102.2-30.7L128 365l-55.2 15.6 15.6-55.2-4.8-7.3c-44.2-67.4-24.5-157.6 42.9-201.8 67.4-44.2 157.6-24.5 201.8 42.9 44.2 67.4 24.5 157.6-42.9 201.8z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="#" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.6 339 256 287.7 141 224.1 141zm146.4-41c0 14.9-12.1 27-27 27-14.9 0-27-12.1-27-27s12.1-27 27-27c14.8 0 27 12.1 27 27zM398.8 80C379.4 60.6 352.6 48 322.6 48H125.4C95.4 48 68.6 60.6 49.2 80 29.8 99.4 17.2 126.2 17.2 156.2v197.2c0 30 12.6 56.8 32 76.2 19.4 19.4 46.2 32 76.2 32h197.2c30 0 56.8-12.6 76.2-32 19.4-19.4 32-46.2 32-76.2V156.2c0-30-12.6-56.8-32-76.2z"/></svg>
+      </a>
+      <!-- YouTube -->
+      <a href="#" aria-label="YouTube">
+        <svg width="18" height="18" viewBox="0 0 576 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M549.7 124.1c-6.3-23.7-24.8-42.2-48.5-48.5C458.8 64 288 64 288 64S117.2 64 74.8 75.6c-23.7 6.3-42.2 24.8-48.5 48.5C14.7 166.5 14.7 256 14.7 256s0 89.5 11.6 131.9c6.3 23.7 24.8 42.2 48.5 48.5C117.2 448 288 448 288 448s170.8 0 213.2-11.6c23.7-6.3 42.2-24.8 48.5-48.5 11.6-42.4 11.6-131.9 11.6-131.9s0-89.5-11.6-131.9zM232.7 336V176l142.7 80-142.7 80z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="#" aria-label="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M100.3 448H7.4V148.9h92.9V448zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 24.1 24.1 0 53.8 0c29.7 0 53.8 24.1 53.8 53.8 0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.4V304.1c0-34.3-.7-78.3-47.7-78.3-47.7 0-55.1 37.3-55.1 75.9V448h-92.4V148.9h88.7v40.8h1.3c12.4-23.6 42.7-48.5 87.9-48.5 94 0 111.3 61.9 111.3 142.3V448z"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h2>Everything finance, simplified for mobile.</h2>
+        <p>Apply for loans, explore investment & insurance options, and get expert help — all in a clean, fast, mobile-friendly interface.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section class="section container" id="products">
+    <h3>Products</h3>
+    <div class="grid" role="list" aria-label="Financial product grid">
+      <!-- Mark loan tiles with data-type="loan" to enable EMI calculator -->
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Personal Loan" data-type="loan">
+        <button class="emi-btn" title="EMI Calculator">EMI</button>
+        <div class="top">
+          <div class="icon">💼</div>
+          <div>
+            <div class="title">Personal Loan</div>
+            <div class="caption">Quick funds for your needs</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Instant Check</span>
+          <span class="chip">Minimal Docs</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Home Loan" data-type="loan">
+        <button class="emi-btn" title="EMI Calculator">EMI</button>
+        <div class="top">
+          <div class="icon">🏠</div>
+          <div>
+            <div class="title">Home Loan</div>
+            <div class="caption">Turn your dream home real</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Low Rates</span>
+          <span class="chip">Flexible Tenure</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Car Loan" data-type="loan">
+        <button class="emi-btn" title="EMI Calculator">EMI</button>
+        <div class="top">
+          <div class="icon">🚗</div>
+          <div>
+            <div class="title">Car Loan</div>
+            <div class="caption">New & used vehicles</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Fast Approval</span>
+          <span class="chip">Attractive Offers</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Business Loan" data-type="loan">
+        <button class="emi-btn" title="EMI Calculator">EMI</button>
+        <div class="top">
+          <div class="icon">📈</div>
+          <div>
+            <div class="title">Business Loan</div>
+            <div class="caption">Fuel your growth</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Collateral-Free*</span>
+          <span class="chip">Quick Disbursal</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Credit Cards" data-type="service">
+        <div class="top">
+          <div class="icon">💳</div>
+          <div>
+            <div class="title">Credit Cards</div>
+            <div class="caption">Rewards & cashbacks</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Zero Joining</span>
+          <span class="chip">Great Rewards</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Fixed Deposit" data-type="service">
+        <div class="top">
+          <div class="icon">🏦</div>
+          <div>
+            <div class="title">Fixed Deposit</div>
+            <div class="caption">Safe, steady growth</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Assured Returns</span>
+          <span class="chip">Flexible Tenor</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Mutual Funds" data-type="service">
+        <div class="top">
+          <div class="icon">📊</div>
+          <div>
+            <div class="title">Mutual Funds</div>
+            <div class="caption">Invest smartly</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">SIP Options</span>
+          <span class="chip">Expert Picks</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Insurance" data-type="service">
+        <div class="top">
+          <div class="icon">🛡️</div>
+          <div>
+            <div class="title">Insurance</div>
+            <div class="caption">Cover what matters</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Health</span>
+          <span class="chip">Life & Motor</span>
+        </div>
+      </article>
+
+      <article class="tile" role="listitem" tabindex="0" data-product="Education Loan" data-type="loan">
+        <button class="emi-btn" title="EMI Calculator">EMI</button>
+        <div class="top">
+          <div class="icon">🎓</div>
+          <div>
+            <div class="title">Education Loan</div>
+            <div class="caption">Invest in studies</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="chip">Student-Friendly</span>
+          <span class="chip">Top Banks</span>
+        </div>
+      </article>
+
+      <!-- Add/duplicate more tiles as needed; ensure data-type is set correctly -->
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="social" aria-label="Social links">
+        <a href="#" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0H12v2.2h.06c.63-1.2 2.17-2.46 4.47-2.46C21 7.74 24 10.16 24 15.1V24h-5v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24H7.5V8z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="X (Twitter)" title="X">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2H21.5l-7.5 8.568L23.5 22h-6.777l-5.3-6.372L5.3 22H2l8.042-9.18L1.5 2h6.945l4.79 5.806L18.244 2zm-1.188 18h2.2L7.03 4h-2.2L17.056 20z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 12a10 10 0 10-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.8-4 1.1 0 2.2.2 2.2.2v2.4H15c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9H13.4v7A10 10 0 0022 12z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.2c3 0 3.4 0 4.7.1 1.2.1 1.8.2 2.3.4.6.2 1 .5 1.5 1s.8.9 1 1.5c.2.5.3 1.1.4 2.3.1 1.3.1 1.7.1 4.7s0 3.4-.1 4.7c-.1 1.2-.2 1.8-.4 2.3-.2.6-.5 1-1 1.5s-.9.8-1.5 1c-.5.2-1.1.3-2.3.4-1.3.1-1.7.1-4.7.1s-3.4 0-4.7-.1c-1.2-.1-1.8-.2-2.3-.4-.6-.2-1-.5-1.5-1s-.8-.9-1-1.5c-.2-.5-.3-1.1-.4-2.3C2.2 15.4 2.2 15 2.2 12s0-3.4.1-4.7c.1-1.2.2-1.8.4-2.3.2-.6.5-1 1-1.5s.9-.8 1.5-1c.5-.2 1.1-.3 2.3-.4C8.6 2.2 9 2.2 12 2.2zm0 1.8c-3 0-3.3 0-4.5.1-1.1.1-1.7.2-2 .3-.5.2-.8.4-1.2.8-.4.4-.6.7-.8 1.2-.1.3-.2.9-.3 2-.1 1.2-.1 1.5-.1 4.5s0 3.3.1 4.5c.1 1.1.2 1.7.3 2 .2.5.4.8.8 1.2.4.4.7.6 1.2.8.3.1.9.2 2 .3 1.2.1 1.5.1 4.5.1s3.3 0 4.5-.1c1.1-.1 1.7-.2 2-.3.5-.2.8-.4 1.2-.8.4-.4.6-.7.8-1.2.1-.3.2-.9.3-2 .1-1.2.1-1.5.1-4.5s0-3.3-.1-4.5c-.1-1.1-.2-1.7-.3-2-.2-.5-.4-.8-.8-1.2-.4-.4-.7-.6-1.2-.8-.3-.1-.9-.2-2-.3-1.2-.1-1.5-.1-4.5-.1zm0 3.6a6.4 6.4 0 110 12.8 6.4 6.4 0 010-12.8zm0 1.8a4.6 4.6 0 100 9.2 4.6 4.6 0 000-9.2zm5.8-2.1a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="copy">© 2025 Money Market Financial Services Pvt. Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ===================== LEAD FORM MODAL ===================== -->
+  <div class="modal-backdrop" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+    <div class="modal">
+      <button class="close" data-close="leadModal" aria-label="Close">×</button>
+      <h4 id="leadTitle">Get a callback</h4>
+      <p>Share a few details and we'll reach out shortly.</p>
+
+      <form id="leadForm" action="https://formspree.io/f/mwpqdppk" method="POST">
+        <!-- Honeypot -->
+        <input type="text" name="_gotcha" class="hide" tabindex="-1" autocomplete="off">
+
+        <div class="row">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile" required />
+            <div class="help">India mobile (10 digits)</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" placeholder="Your city" />
+          </div>
+        </div>
+        <div>
+          <label for="product">Product</label>
+          <input id="product" name="product" readonly />
+        </div>
+        <div>
+          <label for="message">Anything specific?</label>
+          <textarea id="message" name="message" rows="3" placeholder="Tell us what you need…"></textarea>
+        </div>
+        <div>
+          <label style="display:flex; gap:8px; align-items:center;">
+            <input type="checkbox" required />
+            <span>I agree to be contacted by MMFS for this enquiry.</span>
+          </label>
+        </div>
+
+        <button class="btn" type="submit">Submit Enquiry</button>
+        <div id="leadStatus" class="help"></div>
+      </form>
+
+      <div class="help" style="margin-top:6px;">Powered by Formspree • ID: <code>mwpqdppk</code></div>
+    </div>
+  </div>
+
+  <!-- ===================== EMI CALCULATOR MODAL ===================== -->
+  <div class="modal-backdrop" id="emiModal" role="dialog" aria-modal="true" aria-labelledby="emiTitle">
+    <div class="modal">
+      <button class="close" data-close="emiModal" aria-label="Close">×</button>
+      <h4 id="emiTitle">EMI Calculator</h4>
+      <p class="help" id="emiFor">For: —</p>
+
+      <form id="emiForm">
+        <div class="row">
+          <div>
+            <label for="principal">Loan Amount (₹)</label>
+            <input id="principal" inputmode="numeric" placeholder="e.g. 500000" required />
+          </div>
+          <div>
+            <label for="rate">Annual Interest (%)</label>
+            <input id="rate" inputmode="decimal" placeholder="e.g. 10.5" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="tenure">Tenure</label>
+            <input id="tenure" inputmode="numeric" placeholder="e.g. 60" required />
+            <div class="help">In months</div>
+          </div>
+          <div>
+            <label for="processing">Processing Fee (%)</label>
+            <input id="processing" inputmode="decimal" placeholder="e.g. 1.0" />
+          </div>
+        </div>
+        <button type="submit" class="btn">Calculate</button>
+      </form>
+
+      <div id="emiResult" class="hide" style="margin-top:12px;">
+        <div class="row">
+          <div>
+            <div class="help">Monthly EMI</div>
+            <div id="emiValue" style="font-weight:800; font-size:1.1rem;"></div>
+          </div>
+          <div>
+            <div class="help">Total Interest</div>
+            <div id="totalInterest" style="font-weight:800;"></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <div>
+            <div class="help">Total Payment</div>
+            <div id="totalPayment" style="font-weight:800;"></div>
+          </div>
+          <div>
+            <div class="help">Approx. Processing Fee</div>
+            <div id="procFee" style="font-weight:800;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="help" style="margin-top:10px;">This is an estimate for illustration. Actual offers may vary by lender.</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Google Sign-In Configuration =====
+    // IMPORTANT: Replace 'YOUR_GOOGLE_CLIENT_ID' with your actual Google OAuth Client ID
+    // Get it from: https://console.cloud.google.com/apis/credentials
+    const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+    
+    let currentUser = null;
+
+    // Initialize Google Sign-In
+    function initGoogleSignIn() {
+      if (typeof google !== 'undefined' && google.accounts) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse,
+          auto_select: false,
+        });
+      }
+    }
+
+    // Handle Google Sign-In response
+    function handleCredentialResponse(response) {
+      try {
+        // Decode JWT token to get user info
+        const userInfo = parseJwt(response.credential);
+        currentUser = {
+          email: userInfo.email,
+          name: userInfo.name,
+          picture: userInfo.picture,
+          sub: userInfo.sub
+        };
+        
+        // Update UI
+        updateUIAfterLogin();
+        
+        // You can send this token to your backend for verification
+        console.log('User signed in:', currentUser);
+        
+        // Optional: Send to your backend
+        // sendTokenToBackend(response.credential);
+      } catch (error) {
+        console.error('Error handling sign-in:', error);
+        alert('Sign-in failed. Please try again.');
+      }
+    }
+
+    // Parse JWT token
+    function parseJwt(token) {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(jsonPayload);
+    }
+
+    // Handle Google Sign-In button click
+    function handleGoogleSignIn() {
+      if (typeof google === 'undefined' || !google.accounts) {
+        alert('Google Sign-In is still loading. Please try again in a moment.');
+        return;
+      }
+      
+      google.accounts.id.prompt((notification) => {
+        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+          // Fallback to programmatic sign-in
+          google.accounts.id.renderButton(
+            document.getElementById('googleLogin'),
+            { 
+              theme: 'filled_white',
+              size: 'large',
+              text: 'signin_with',
+              shape: 'rectangular'
+            }
+          );
+        }
+      });
+    }
+
+    // Update UI after successful login
+    function updateUIAfterLogin() {
+      const loginBtn = document.getElementById('googleLogin');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const userInfoEl = document.getElementById('userInfo');
+      
+      if (loginBtn) loginBtn.style.display = 'none';
+      if (logoutBtn) logoutBtn.style.display = 'block';
+      
+      if (userInfoEl && currentUser) {
+        userInfoEl.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="${currentUser.picture}" alt="${currentUser.name}" 
+                 style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--brand);" />
+            <div style="line-height: 1.3;">
+              <div style="font-weight: 700; color: var(--text);">${currentUser.name}</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">${currentUser.email}</div>
+            </div>
+          </div>
+        `;
+        userInfoEl.style.display = 'block';
+      }
+      
+      // Close sidebar after login
+      setTimeout(() => {
+        const sb = document.getElementById('sidebar');
+        if (sb) {
+          sb.classList.remove('open');
+          sb.setAttribute('aria-hidden', 'true');
+        }
+      }, 1500);
+    }
+
+    // Handle logout
+    function handleLogout() {
+      if (typeof google !== 'undefined' && google.accounts) {
+        google.accounts.id.disableAutoSelect();
+      }
+      
+      currentUser = null;
+      
+      const loginBtn = document.getElementById('googleLogin');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const userInfoEl = document.getElementById('userInfo');
+      
+      if (loginBtn) loginBtn.style.display = 'flex';
+      if (logoutBtn) logoutBtn.style.display = 'none';
+      if (userInfoEl) userInfoEl.style.display = 'none';
+      
+      alert('Logged out successfully!');
+    }
+
+    // Optional: Send token to your backend
+    function sendTokenToBackend(token) {
+      fetch('YOUR_BACKEND_URL/auth/google', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ token: token })
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Backend response:', data);
+      })
+      .catch(error => {
+        console.error('Error sending token to backend:', error);
+      });
+    }
+
+    // Initialize on page load
+    window.addEventListener('load', () => {
+      initGoogleSignIn();
+    });
+
+    // ===== Utilities =====
+    const qs = (s, el=document) => el.querySelector(s);
+    const qsa = (s, el=document) => [...el.querySelectorAll(s)];
+
+    // ===== Modal open/close =====
+    function openModal(id){
+      const el = qs('#'+id); if(!el) return;
+      el.style.display = 'grid';
+      setTimeout(()=>{ el.querySelector('.modal').focus?.(); }, 50);
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id){
+      const el = qs('#'+id); if(!el) return;
+      el.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    qsa('.close').forEach(btn=> btn.addEventListener('click', e => closeModal(e.target.dataset.close)) );
+    qsa('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if(e.target.classList.contains('modal-backdrop')) closeModal(e.target.id); }));
+
+    // ===== Product tile interactions =====
+    const leadProductInput = qs('#product');
+    const leadModal = 'leadModal';
+    const emiModal = 'emiModal';
+    let currentProduct = '';
+
+    // Clicking a tile opens LEAD form pre-filled with product name
+    qsa('.tile').forEach(tile => {
+      tile.addEventListener('click', (e) => {
+        // ignore if EMI button was clicked (handled separately)
+        if(e.target.classList.contains('emi-btn')) return;
+        currentProduct = tile.dataset.product || 'General Enquiry';
+        leadProductInput.value = currentProduct;
+        openModal(leadModal);
+      });
+
+      // Add keyboard activation
+      tile.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tile.click(); }
+      });
+
+      // EMI button on loan products only
+      const isLoan = tile.dataset.type === 'loan';
+      const emiBtn = tile.querySelector('.emi-btn');
+      if(emiBtn){
+        if(isLoan){
+          emiBtn.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            currentProduct = tile.dataset.product || 'Loan';
+            qs('#emiFor').textContent = `For: ${currentProduct}`;
+            openModal(emiModal);
+          });
+        } else {
+          emiBtn.remove(); // safety: no EMI button on services
+        }
+      }
+    });
+
+    // Top nav Contact button
+    qs('#contactBtn').addEventListener('click', ()=>{
+      currentProduct = 'General Enquiry';
+      leadProductInput.value = currentProduct;
+      openModal(leadModal);
+    });
+
+    // ===== Lead form submission via Formspree (AJAX) =====
+    const FORM_ENDPOINT = 'https://formspree.io/f/mwpqdppk'; // As requested
+    const leadForm = qs('#leadForm');
+    const leadStatus = qs('#leadStatus');
+
+    leadForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      leadStatus.textContent = 'Submitting…';
+
+      const data = new FormData(leadForm);
+      try{
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        if(res.ok){
+          leadStatus.innerHTML = '<span class="success">Thanks! We\'ll contact you soon.</span>';
+          leadForm.reset();
+          qs('#product').value = currentProduct || 'General Enquiry';
+          setTimeout(()=> closeModal(leadModal), 900);
+        } else {
+          leadStatus.innerHTML = '<span class="error">There was an issue. Please try again.</span>';
+        }
+      }catch(err){
+        leadStatus.innerHTML = '<span class="error">Network error. Please check your connection.</span>';
+      }
+    });
+
+    // ===== EMI Calculator =====
+    const emiForm = qs('#emiForm');
+    const resultBox = qs('#emiResult');
+    const emiValue = qs('#emiValue');
+    const totalInterest = qs('#totalInterest');
+    const totalPayment = qs('#totalPayment');
+    const procFee = qs('#procFee');
+
+    function formatINR(n){
+      if(!isFinite(n)) return '-';
+      return n.toLocaleString('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    }
+
+    emiForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const P = parseFloat(qs('#principal').value.replace(/,/g,''));
+      const annual = parseFloat(qs('#rate').value);
+      const n = parseInt(qs('#tenure').value, 10);
+      const feePct = parseFloat(qs('#processing').value || '0');
+
+      if(!P || !annual || !n){
+        resultBox.classList.add('hide');
+        return;
+      }
+      const r = annual / 12 / 100; // monthly rate
+      const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalPay = emi * n;
+      const totalInt = totalPay - P;
+      const fee = P * (feePct/100);
+
+      emiValue.textContent = formatINR(emi);
+      totalPayment.textContent = formatINR(totalPay);
+      totalInterest.textContent = formatINR(totalInt);
+      procFee.textContent = formatINR(fee);
+      resultBox.classList.remove('hide');
+    });
+  
+
+    // Sidebar toggle (glass style) - does not modify existing features
+    function toggleSidebar(){
+      const sb = document.getElementById('sidebar');
+      const btn = document.getElementById('hamburger');
+      if(!sb) return;
+      const open = sb.classList.toggle('open');
+      if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // set aria-hidden for accessibility
+      sb.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    // Close sidebar on Escape
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ const sb = document.getElementById('sidebar'); if(sb && sb.classList.contains('open')){ sb.classList.remove('open'); const btn = document.getElementById('hamburger'); if(btn) btn.setAttribute('aria-expanded','false'); sb.setAttribute('aria-hidden','true'); } } });
+
+  </script>
+</body>
+</html>
